@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DADARIA ✦ UGC Creator · Apps, AI &amp; Paid UA</title>
+  <title>DADARIA ✦ Performance UGC &amp; AI Ads Creator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -11,6 +11,7 @@
     :root {
       --bg: #101010;
       --surface: #161618;
+      --surface-2: #1c1c20;
       --silver: #bfc4ce;
       --cream: #eeeae3;
       --muted: #8d929b;
@@ -47,7 +48,7 @@
 
     .hero {
       display: grid; grid-template-columns: 1.2fr 0.85fr; gap: 36px; align-items: center;
-      padding: 40px 0 36px; border-bottom: 1px solid var(--border);
+      padding: 38px 0 34px; border-bottom: 1px solid var(--border);
     }
     .kicker {
       font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver);
@@ -60,10 +61,10 @@
       line-height: 0.96;
       text-transform: uppercase;
       color: var(--cream);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     h1 em { font-style: normal; color: var(--red); }
-    .hero-copy { color: var(--silver); font-size: 15px; max-width: 540px; margin-bottom: 24px; }
+    .hero-copy { color: var(--silver); font-size: 15px; max-width: 540px; margin-bottom: 22px; }
     .hero-copy strong { color: var(--cream); font-weight: 600; }
 
     .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
@@ -84,27 +85,15 @@
     }
     .hero-tags span { padding: 4px 9px; border: 1px solid var(--border); background: var(--surface); }
 
-    .portrait-wrap {
-      border: 1px solid var(--border-strong); padding: 8px; background: var(--surface);
-    }
-    .portrait-wrap img {
-      width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; display: block;
-    }
+    .portrait-wrap { border: 1px solid var(--border-strong); padding: 8px; background: var(--surface); }
+    .portrait-wrap img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; display: block; }
     .portrait-cap {
       display: flex; justify-content: space-between; align-items: center;
       padding: 10px 4px 2px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver);
     }
     .portrait-cap b { color: var(--red); font-weight: 600; }
 
-    .strip {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
-      padding: 26px 0; border-bottom: 1px solid var(--border);
-    }
-    .strip-item { background: var(--surface); border: 1px solid var(--border); padding: 16px; }
-    .strip-num { font-family: "Oswald", sans-serif; font-size: 13px; color: var(--red); letter-spacing: 0.12em; margin-bottom: 6px; }
-    .strip-item h3 { font-size: 14px; font-weight: 600; color: var(--cream); margin-bottom: 4px; }
-    .strip-item p { font-size: 12px; color: var(--muted); }
-
+    /* Section Header */
     .sec-head {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px;
       padding: 40px 0 18px;
@@ -115,6 +104,13 @@
     }
     .sec-head p { color: var(--muted); font-size: 13px; margin-top: 6px; }
 
+    /* Top 4 Featured */
+    .featured-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      padding-bottom: 34px; border-bottom: 1px solid var(--border);
+    }
+
+    /* Filter Tabs */
     .filters { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill {
       background: var(--surface); color: var(--silver); border: 1px solid var(--border);
@@ -124,17 +120,19 @@
     .pill.active { background: var(--red); color: #fff; border-color: var(--red); }
     .pill:not(.active):hover { border-color: var(--cream); color: var(--cream); }
 
+    /* Compact Clickable Thumbnail Grid */
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
       gap: 14px;
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
     .tile {
       position: relative; background: var(--surface); border: 1px solid var(--border);
       cursor: pointer; overflow: hidden; transition: transform 0.18s ease, border-color 0.18s ease;
     }
     .tile:hover { transform: translateY(-3px); border-color: var(--silver); }
+    .tile.featured-tile { border-color: var(--border-strong); }
     .tile-thumb { position: relative; aspect-ratio: 9 / 15; overflow: hidden; background: #09090b; }
     .tile-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
     .tile:hover .tile-thumb img { transform: scale(1.04); }
@@ -153,15 +151,31 @@
       position: absolute; top: 8px; left: 8px; right: 8px;
       display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
     }
-    .tag-cat { background: rgba(16,16,16,0.85); border: 1px solid var(--border); color: var(--cream); padding: 3px 6px; }
-    .tag-cat.ai { border-color: rgba(255,48,41,0.7); color: #ffb3b0; }
+    .tag-cat { background: rgba(16,16,16,0.88); border: 1px solid var(--border); color: var(--cream); padding: 3px 6px; }
+    .tag-cat.ai { border-color: rgba(255,48,41,0.75); color: #ffb3b0; }
     .tile-info { padding: 10px 11px 12px; }
     .tile-info h4 { font-size: 13px; font-weight: 600; color: var(--cream); margin-bottom: 3px; }
     .tile-info span { font-size: 11px; color: var(--muted); display: block; }
 
+    /* How It Works (3 Steps) */
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      margin-bottom: 44px;
+    }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border); padding: 22px 20px;
+    }
+    .step-num {
+      font-family: "Oswald", sans-serif; font-size: 14px; color: var(--red);
+      letter-spacing: 0.14em; margin-bottom: 8px;
+    }
+    .step-card h3 { font-size: 16px; font-weight: 600; color: var(--cream); margin-bottom: 6px; }
+    .step-card p { font-size: 13px; color: var(--silver); }
+
+    /* Starting-At Pricing + Add-ons */
     .pricing {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px; margin-bottom: 52px;
+      gap: 14px; margin-bottom: 18px;
     }
     .price-card {
       background: var(--surface); border: 1px solid var(--border); padding: 22px 20px;
@@ -169,11 +183,20 @@
     }
     .price-card.featured { border-color: var(--red); background: linear-gradient(180deg, rgba(255,48,41,0.08), var(--surface) 45%); }
     .price-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); }
-    .price-val { font-family: "Oswald", sans-serif; font-size: 36px; color: var(--cream); margin: 8px 0 12px; line-height: 1; }
+    .price-val { font-family: "Oswald", sans-serif; font-size: 32px; color: var(--cream); margin: 8px 0 12px; line-height: 1.05; }
+    .price-val small { font-family: "Inter", sans-serif; font-size: 12px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 2px; }
     .price-card ul { list-style: none; font-size: 13px; color: var(--silver); margin-bottom: 18px; }
     .price-card li { margin-bottom: 6px; padding-left: 14px; position: relative; }
     .price-card li::before { content: "✦"; position: absolute; left: 0; color: var(--red); font-size: 10px; top: 2px; }
 
+    .addons-bar {
+      background: var(--surface); border: 1px solid var(--border); padding: 16px 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 13px; color: var(--silver); margin-bottom: 50px;
+    }
+    .addons-bar strong { color: var(--cream); }
+
+    /* Bottom CTA */
     .bottom-cta {
       display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 28px; align-items: center;
       background: var(--surface); border: 1px solid var(--border-strong); padding: 28px; margin-bottom: 36px;
@@ -191,6 +214,7 @@
       font-size: 12px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase;
     }
 
+    /* Lightbox Modal */
     .modal {
       position: fixed; inset: 0; z-index: 999; background: rgba(8, 8, 10, 0.92); backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center; padding: 18px;
@@ -210,8 +234,8 @@
     .modal video { width: 100%; max-height: 76vh; background: #000; display: block; }
 
     @media (max-width: 780px) {
-      .hero, .bottom-cta { grid-template-columns: 1fr; }
-      .strip { grid-template-columns: repeat(2, 1fr); }
+      .hero, .bottom-cta, .steps-grid { grid-template-columns: 1fr; }
+      .featured-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .portrait-wrap { max-width: 340px; margin: 0 auto; }
     }
@@ -220,27 +244,27 @@
 <body>
   <div class="wrap">
     <header class="topbar">
-      <div class="brand"><span class="star">✦</span> DADARIA · UGC CREATOR</div>
+      <div class="brand"><span class="star">✦</span> DADARIA · UGC &amp; PAID UA</div>
       <div class="status-dot">Available Now · 48h Delivery</div>
     </header>
 
     <section class="hero">
       <div>
-        <div class="kicker"><span>✦</span> English &amp; Russian UGC · Mobile Apps · AI Tools · Paid UA</div>
-        <h1>REAL UGC ADS THAT <em>CONVERT</em></h1>
+        <div class="kicker"><span>✦</span> English &amp; Russian · Mobile Apps · AI Tools · Paid Arbitrage</div>
+        <h1>UGC &amp; AI ADS BUILT TO <em>CONVERT</em></h1>
         <p class="hero-copy">
-          I'm <strong>Daria</strong> — an English-speaking UGC creator specializing in <strong>mobile apps, AI tools, SaaS &amp; performance arbitrage</strong>.
-          Natural face-to-camera delivery, clean screen walkthroughs, and sharp 3-second hooks built to lower CPA on Meta &amp; TikTok Ads.
+          I'm <strong>Daria</strong> — an English-speaking UGC creator &amp; AI ad producer.
+          I shoot <strong>natural face-to-camera app demos</strong> and build <strong>hyper-realistic AI performance creatives</strong> designed to lower CPA on Meta, TikTok &amp; Shorts.
         </p>
         <div class="cta-row">
-          <a class="btn btn-red" href="#contact">Book 1 Video — $75</a>
-          <a class="btn btn-chrome" href="#work">Watch Portfolio</a>
+          <a class="btn btn-red" href="#contact">Get Custom Quote</a>
+          <a class="btn btn-chrome" href="#featured">Watch Top Picks</a>
         </div>
         <div class="hero-tags">
+          <span>✦ Starting at $60 / video</span>
           <span>✦ 100% Paid Ad Rights</span>
           <span>✦ No Personal Feed Required</span>
-          <span>✦ Mobile UA / Arbitrage</span>
-          <span>✦ AI Tools Fluent</span>
+          <span>✦ 48h Turnaround</span>
         </div>
       </div>
 
@@ -248,39 +272,64 @@
         <img src="img/IMG_0093.jpg" alt="Daria — UGC Creator" />
         <div class="portrait-cap">
           <span>Daria · Bali / Global</span>
-          <b>01 / UGC</b>
+          <b>01 / CREATOR</b>
         </div>
       </div>
     </section>
 
-    <section class="strip">
-      <div class="strip-item">
-        <div class="strip-num">01 / PERFORMANCE UGC</div>
-        <h3>App Demos &amp; Arbitrage</h3>
-        <p>Face-to-camera, screen recordings, POV skits &amp; problem→solution hooks built for paid traffic.</p>
+    <!-- TOP 4 FEATURED (FIRST 30 SECONDS FOR BUSY MARKETERS) -->
+    <section id="featured">
+      <div class="sec-head">
+        <div>
+          <h2>Top 4 Featured</h2>
+          <p>Short on time? Watch these 4 first — live English UGC, AI tools &amp; high-CTR app arbitrage.</p>
+        </div>
       </div>
-      <div class="strip-item">
-        <div class="strip-num">02 / AI &amp; TECH FLUENT</div>
-        <h3>I Actually Use AI Daily</h3>
-        <p>I demo AI apps, Kling, vibe-coding &amp; SaaS products like a real power user — zero robotic scripts.</p>
-      </div>
-      <div class="strip-item">
-        <div class="strip-num">03 / A/B HOOK TESTING</div>
-        <h3>3 Openers Per Concept</h3>
-        <p>Need faster media-buying tests? I deliver 3 different 3-second hooks with every test pack.</p>
-      </div>
-      <div class="strip-item">
-        <div class="strip-num">04 / FAST &amp; GLOBAL</div>
-        <h3>48–72h Turnaround</h3>
-        <p>Clean lapel audio, natural light, dynamic captions. Payment via USDC/USDT, EasyStaff, or Bank.</p>
+      <div class="featured-grid">
+        <div class="tile featured-tile" onclick="openModal('videos/ugc-06-en-ai-face-app.mp4', 'Featured 01 · English AI App Demo (Live UGC)')">
+          <div class="tile-thumb">
+            <img src="posters/ugc-06-en-ai-face-app.jpg" alt="English AI App Demo" />
+            <div class="tile-top"><span class="tag-cat ai">EN UGC · 59s</span></div>
+            <div class="play-badge"><div class="play-circle">▶</div></div>
+          </div>
+          <div class="tile-info"><h4>English AI App Demo</h4><span>Live face + product flow</span></div>
+        </div>
+
+        <div class="tile featured-tile" onclick="openModal('videos/ai-ad-02-gaming-push.mp4', 'Featured 02 · Mobile App Push Hook (EN AI Ad)')">
+          <div class="tile-thumb">
+            <img src="posters/ai-ad-02-gaming-push.jpg" alt="Gaming Push UA" />
+            <div class="tile-top"><span class="tag-cat ai">PAID UA · 25s</span></div>
+            <div class="play-badge"><div class="play-circle">▶</div></div>
+          </div>
+          <div class="tile-info"><h4>Push Notification UA</h4><span>EN AI Arbitrage · Meta/TT</span></div>
+        </div>
+
+        <div class="tile featured-tile" onclick="openModal('videos/ai-ad-03-bride-viral.mp4', 'Featured 03 · Viral Wedding Street Interview (EN AI Ad)')">
+          <div class="tile-thumb">
+            <img src="posters/ai-ad-03-bride-viral.jpg" alt="Wedding Street Interview" />
+            <div class="tile-top"><span class="tag-cat ai">PAID UA · 24s</span></div>
+            <div class="play-badge"><div class="play-circle">▶</div></div>
+          </div>
+          <div class="tile-info"><h4>Wedding Vox-Pop Hook</h4><span>High thumb-stop · App UA</span></div>
+        </div>
+
+        <div class="tile featured-tile" onclick="openModal('videos/ai-ugc-04-kling-tutorial.mp4', 'Featured 04 · Kling AI Tool Walkthrough')">
+          <div class="tile-thumb">
+            <img src="posters/ai-ugc-04-kling-tutorial.jpg" alt="Kling AI Walkthrough" />
+            <div class="tile-top"><span class="tag-cat">AI TOOL · 100s</span></div>
+            <div class="play-badge"><div class="play-circle">▶</div></div>
+          </div>
+          <div class="tile-info"><h4>Kling AI Walkthrough</h4><span>Editorial lifestyle + AI demo</span></div>
+        </div>
       </div>
     </section>
 
+    <!-- FULL CATALOG WITH ROCK-SOLID TABS -->
     <section id="work">
       <div class="sec-head">
         <div>
-          <h2>Selected Work</h2>
-          <p>Tap any video to watch in full quality with sound.</p>
+          <h2>Full Catalog (23)</h2>
+          <p>Tap any tile to play in full quality with sound.</p>
         </div>
         <div class="filters">
           <button type="button" class="pill active" id="btn-ugc" onclick="switchTab('ugc')">Live UGC &amp; App Demos (15)</button>
@@ -293,10 +342,10 @@
         <div class="tile" onclick="openModal('videos/ugc-06-en-ai-face-app.mp4', '01 · English AI App Demo (Live UGC)')">
           <div class="tile-thumb">
             <img src="posters/ugc-06-en-ai-face-app.jpg" alt="English AI App Demo" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat ai">EN UGC · 59s</span></div>
+            <div class="tile-top"><span class="tag-cat ai">EN DEMO · 59s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
-          <div class="tile-info"><h4>English AI App Demo</h4><span>Native EN · outdoor lapel mic</span></div>
+          <div class="tile-info"><h4>EN AI App Demo</h4><span>Face-to-camera · native EN</span></div>
         </div>
 
         <div class="tile" onclick="openModal('videos/ai-ugc-01-app-demo.mp4', '02 · AI App Screen Overlay Demo')">
@@ -305,34 +354,34 @@
             <div class="tile-top"><span class="tag-cat">APP UI · 50s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
-          <div class="tile-info"><h4>AI App Screen Demo</h4><span>Live UI overlay + outdoor UGC</span></div>
+          <div class="tile-info"><h4>App Screen + Face Demo</h4><span>Live UI overlay · outdoor</span></div>
         </div>
 
-        <div class="tile" onclick="openModal('videos/ai-ugc-04-kling-tutorial.mp4', '03 · Kling AI Walkthrough')">
+        <div class="tile" onclick="openModal('videos/ai-ugc-04-kling-tutorial.mp4', '03 · Kling AI Workflow Breakdown')">
           <div class="tile-thumb">
             <img src="posters/ai-ugc-04-kling-tutorial.jpg" alt="Kling AI Tutorial" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat">AI TOOL · 100s</span></div>
+            <div class="tile-top"><span class="tag-cat">AI SAAS · 100s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
-          <div class="tile-info"><h4>Kling AI Walkthrough</h4><span>Editorial lifestyle + AI demo</span></div>
+          <div class="tile-info"><h4>Kling AI Walkthrough</h4><span>Product tutorial · lifestyle</span></div>
         </div>
 
-        <div class="tile" onclick="openModal('videos/ugc-01-dog-passport.mp4', '04 · Native UGC + Product Overlay')">
+        <div class="tile" onclick="openModal('videos/ugc-01-dog-passport.mp4', '04 · Native UGC + Visual Proof Overlay')">
           <div class="tile-thumb">
             <img src="posters/ugc-01-dog-passport.jpg" alt="Native UGC + Product Overlay" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat">UGC · 36s</span></div>
+            <div class="tile-top"><span class="tag-cat">APP UGC · 36s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
-          <div class="tile-info"><h4>Native UGC + Overlay</h4><span>App conversion · props + mic</span></div>
+          <div class="tile-info"><h4>Native UGC + Overlay</h4><span>Mobile app · props + mic</span></div>
         </div>
 
         <div class="tile" onclick="openModal('videos/ugc-02-pov-studio.mp4', '05 · Viral POV Skit Ad')">
           <div class="tile-thumb">
             <img src="posters/ugc-02-pov-studio.jpg" alt="Viral POV Skit Ad" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat">UGC · 25s</span></div>
+            <div class="tile-top"><span class="tag-cat">POV SKIT · 25s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
-          <div class="tile-info"><h4>Viral POV Skit</h4><span>Storytelling hook · Meta/TT</span></div>
+          <div class="tile-info"><h4>Direct-Response POV</h4><span>Storytelling hook · Meta/TT</span></div>
         </div>
 
         <div class="tile" onclick="openModal('videos/ugc-03-app-greenscreen.mp4', '06 · App Demo & Green-Screen')">
@@ -341,52 +390,52 @@
             <div class="tile-top"><span class="tag-cat">APP UA · 32s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
-          <div class="tile-info"><h4>App Green-Screen Demo</h4><span>Mobile UA · fast pacing</span></div>
+          <div class="tile-info"><h4>Green-Screen App Demo</h4><span>Fast pacing · paid install ad</span></div>
         </div>
 
         <div class="tile" onclick="openModal('videos/ugc-04-problem-hook.mp4', '07 · Problem → Solution Hook')">
           <div class="tile-thumb">
             <img src="posters/ugc-04-problem-hook.jpg" alt="Problem Solution Hook" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat">UGC · 32s</span></div>
+            <div class="tile-top"><span class="tag-cat">HOOK AD · 32s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
-          <div class="tile-info"><h4>Problem → Solution</h4><span>Direct-response · PiP cue</span></div>
+          <div class="tile-info"><h4>Problem → Solution</h4><span>Direct-response · PiP proof</span></div>
         </div>
 
         <div class="tile" onclick="openModal('videos/ugc-05-app-ui-demo.mp4', '08 · 6-Sec App UI Hook Snippet')">
           <div class="tile-thumb">
             <img src="posters/ugc-05-app-ui-demo.jpg" alt="App UI Hook" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat">APP UI · 6s</span></div>
+            <div class="tile-top"><span class="tag-cat">UI HOOK · 6s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
-          <div class="tile-info"><h4>App UI Screen Hook</h4><span>Screencast + face PiP</span></div>
+          <div class="tile-info"><h4>6s App UI Opener</h4><span>Screencast + face PiP test</span></div>
         </div>
 
         <div class="tile" onclick="openModal('videos/ugc-07-chatgpt-workflow.mp4', '09 · ChatGPT Workflow Demo')">
           <div class="tile-thumb">
             <img src="posters/ugc-07-chatgpt-workflow.jpg" alt="ChatGPT Workflow Demo" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat">AI UGC · 74s</span></div>
+            <div class="tile-top"><span class="tag-cat">AI TOOL · 74s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
-          <div class="tile-info"><h4>ChatGPT Workflow UGC</h4><span>Café lifestyle · real demo</span></div>
+          <div class="tile-info"><h4>ChatGPT Use-Case Demo</h4><span>Café UGC · relatable workflow</span></div>
         </div>
 
         <div class="tile" onclick="openModal('videos/ai-ugc-02-viral-breakdown.mp4', '10 · Viral AI Content Breakdown')">
           <div class="tile-thumb">
             <img src="posters/ai-ugc-02-viral-breakdown.jpg" alt="Viral AI Breakdown" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat">UGC · 65s</span></div>
+            <div class="tile-top"><span class="tag-cat">EXPLAINER · 65s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
-          <div class="tile-info"><h4>Viral AI Breakdown</h4><span>Street talking head · lapel mic</span></div>
+          <div class="tile-info"><h4>AI Content Breakdown</h4><span>Street talking head · lapel mic</span></div>
         </div>
 
         <div class="tile" onclick="openModal('videos/ai-ugc-03-street-ugc.mp4', '11 · Dynamic Angle Street UGC')">
           <div class="tile-thumb">
             <img src="posters/ai-ugc-03-street-ugc.jpg" alt="Dynamic Angle Street UGC" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat">UGC · 69s</span></div>
+            <div class="tile-top"><span class="tag-cat">RETENTION · 69s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
-          <div class="tile-info"><h4>Dynamic Street UGC</h4><span>Low-angle hook · high retention</span></div>
+          <div class="tile-info"><h4>Dynamic Angle UGC</h4><span>Low-angle hook · pattern break</span></div>
         </div>
 
         <div class="tile" onclick="openModal('videos/ugc-08-ai-vfx-objects.mp4', '12 · AI VFX & 3D Hook Explainer')">
@@ -395,34 +444,34 @@
             <div class="tile-top"><span class="tag-cat">AI VFX · 65s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
-          <div class="tile-info"><h4>AI VFX Hook Breakdown</h4><span>Visual hook + narration</span></div>
+          <div class="tile-info"><h4>AI VFX Hook Breakdown</h4><span>Visual hook + voiceover</span></div>
         </div>
 
         <div class="tile" onclick="openModal('videos/ugc-09-lifestyle-cheaper.mp4', '13 · Lifestyle Value Hook UGC')">
           <div class="tile-thumb">
             <img src="posters/ugc-09-lifestyle-cheaper.jpg" alt="Lifestyle Value Hook" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat">UGC · 68s</span></div>
+            <div class="tile-top"><span class="tag-cat">VALUE AD · 68s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
-          <div class="tile-info"><h4>Lifestyle Value Hook</h4><span>Outdoor conversion storytelling</span></div>
+          <div class="tile-info"><h4>Cost-Saving Hook UGC</h4><span>Outdoor conversion story</span></div>
         </div>
 
         <div class="tile" onclick="openModal('videos/ugc-10-business-saas.mp4', '14 · SaaS / Business Talking Head')">
           <div class="tile-thumb">
             <img src="posters/ugc-10-business-saas.jpg" alt="SaaS Business UGC" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat">SAAS · 78s</span></div>
+            <div class="tile-top"><span class="tag-cat">B2B SAAS · 78s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
-          <div class="tile-info"><h4>SaaS Talking Head</h4><span>Clear B2B / startup delivery</span></div>
+          <div class="tile-info"><h4>B2B SaaS Talking Head</h4><span>Clear founder-friendly delivery</span></div>
         </div>
 
         <div class="tile" onclick="openModal('videos/ugc-11-outdoor-niche.mp4', '15 · Outdoor Niche Hook UGC')">
           <div class="tile-thumb">
             <img src="posters/ugc-11-outdoor-niche.jpg" alt="Outdoor Niche Hook" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat">UGC · 60s</span></div>
+            <div class="tile-top"><span class="tag-cat">STORY · 60s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
-          <div class="tile-info"><h4>Outdoor Niche Hook</h4><span>High-energy opening · lapel mic</span></div>
+          <div class="tile-info"><h4>High-Energy Opener</h4><span>Strong 3s hook · clean audio</span></div>
         </div>
       </div>
 
@@ -431,7 +480,7 @@
         <div class="tile" onclick="openModal('videos/ai-ad-02-gaming-push.mp4', '01 · Gaming Couch + Push Notification UA (EN)')">
           <div class="tile-thumb">
             <img src="posters/ai-ad-02-gaming-push.jpg" alt="Gaming Couch Push UA" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat ai">EN AI AD · 25s</span></div>
+            <div class="tile-top"><span class="tag-cat ai">EN PAID UA · 25s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
           <div class="tile-info"><h4>Push Notification UA</h4><span>Hyper-real AI · Meta/TT Arbitrage</span></div>
@@ -440,7 +489,7 @@
         <div class="tile" onclick="openModal('videos/ai-ad-03-bride-viral.mp4', '02 · Viral Wedding Interview Hook (EN)')">
           <div class="tile-thumb">
             <img src="posters/ai-ad-03-bride-viral.jpg" alt="Wedding Interview AI Ad" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat ai">EN AI AD · 24s</span></div>
+            <div class="tile-top"><span class="tag-cat ai">EN PAID UA · 24s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
           <div class="tile-info"><h4>Wedding Street Interview</h4><span>Viral scroll-stopper · App UA</span></div>
@@ -458,7 +507,7 @@
         <div class="tile" onclick="openModal('videos/ai-ad-04-night-street.mp4', '04 · Night Street Vox-Pop Ad (EN)')">
           <div class="tile-thumb">
             <img src="posters/ai-ad-04-night-street.jpg" alt="Night Street Vox-Pop" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat ai">EN AI AD · 22s</span></div>
+            <div class="tile-top"><span class="tag-cat ai">EN VOX-POP · 22s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
           <div class="tile-info"><h4>Night Street Vox-Pop</h4><span>Native street interview AI ad</span></div>
@@ -467,7 +516,7 @@
         <div class="tile" onclick="openModal('videos/ai-ad-05-campus-mic.mp4', '05 · Campus Street Mic Ad (EN)')">
           <div class="tile-thumb">
             <img src="posters/ai-ad-05-campus-mic.jpg" alt="Campus Street Mic" loading="lazy" />
-            <div class="tile-top"><span class="tag-cat ai">EN AI AD · 24s</span></div>
+            <div class="tile-top"><span class="tag-cat ai">EN PAID UA · 24s</span></div>
             <div class="play-badge"><div class="play-circle">▶</div></div>
           </div>
           <div class="tile-info"><h4>Campus Mic Interview</h4><span>Gen-Z mobile app UA creative</span></div>
@@ -502,36 +551,64 @@
       </div>
     </section>
 
+    <!-- HOW IT WORKS (3 STEPS) -->
+    <section id="process">
+      <div class="sec-head">
+        <div>
+          <h2>How We Work</h2>
+          <p>Zero agency bloat — fast direct communication and predictable 48h delivery.</p>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">STEP 01 · BRIEF &amp; HOOKS</div>
+          <h3>Send Your Product Link</h3>
+          <p>Share your app/SaaS URL or brief. I send back 2–3 tailored hook angles &amp; script concepts before filming.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP 02 · PRODUCTION (48H)</div>
+          <h3>Shoot, Edit &amp; Subtitles</h3>
+          <p>Clean lapel audio, natural light, crisp screen overlays or hyper-real AI creatives delivered in 9:16.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP 03 · LAUNCH &amp; SCALE</div>
+          <h3>Delivery &amp; Hook Iterations</h3>
+          <p>You get ready-to-run ad files with full paid usage rights, 1 free revision round, and fast follow-up hook batches.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLEXIBLE "STARTING AT" FORMATS & ADD-ONS -->
     <section id="packages">
       <div class="sec-head">
         <div>
-          <h2>Packages &amp; Rates</h2>
-          <p>Market-friendly fixed pricing · 100% paid ad rights · No personal feed posting required.</p>
+          <h2>Formats &amp; Starting Rates</h2>
+          <p>Flexible pricing tailored to volume &amp; scope · 100% paid ad rights · No personal feed posting required.</p>
         </div>
       </div>
       <div class="pricing">
         <div class="price-card">
           <div>
-            <div class="price-label">01 · Single UGC Video</div>
-            <div class="price-val">$75</div>
+            <div class="price-label">01 · Single Video</div>
+            <div class="price-val"><small>Starting at</small>$60</div>
             <ul>
-              <li>1 vertical UGC / App video (30–45s)</li>
-              <li>Face-to-camera + screen recording</li>
+              <li>1 vertical UGC or AI ad (15–45s)</li>
+              <li>Face-to-camera + screen demo</li>
               <li>Clean lapel audio + captions</li>
-              <li>48h delivery</li>
+              <li>48h turnaround</li>
             </ul>
           </div>
-          <a class="btn btn-chrome" href="#contact">Order 1 Video</a>
+          <a class="btn btn-chrome" href="#contact">Request Quote</a>
         </div>
         <div class="price-card featured">
           <div>
             <div class="price-label">02 · A/B Hook Test Pack</div>
-            <div class="price-val">$140</div>
+            <div class="price-val"><small>Starting at</small>$110</div>
             <ul>
-              <li>1 full UGC video + <strong>3 different hooks</strong></li>
+              <li>1 full video + <strong>3 different 3s hooks</strong></li>
               <li>Built for Meta &amp; TikTok media buying</li>
-              <li>Raw + edited files included</li>
-              <li>48–72h turnaround</li>
+              <li>Raw + edited files available</li>
+              <li>48–72h delivery</li>
             </ul>
           </div>
           <a class="btn btn-red" href="#contact">Book Test Pack</a>
@@ -539,32 +616,37 @@
         <div class="price-card">
           <div>
             <div class="price-label">03 · 3-Video Starter Bundle</div>
-            <div class="price-val">$195</div>
+            <div class="price-val"><small>Starting at</small>$160</div>
             <ul>
-              <li>3 unique UGC ad concepts ($65/vid)</li>
+              <li>3 unique ad concepts &amp; angles</li>
               <li>Ideal for App UA &amp; arbitrage tests</li>
-              <li>Different angles, outfits &amp; hooks</li>
-              <li>Full ad usage rights</li>
+              <li>Mix of Live UGC + AI creatives</li>
+              <li>Volume discount built in</li>
             </ul>
           </div>
-          <a class="btn btn-chrome" href="#contact">Order Bundle</a>
+          <a class="btn btn-chrome" href="#contact">Get Bundle Quote</a>
         </div>
         <div class="price-card">
           <div>
             <div class="price-label">04 · Monthly Retainer</div>
-            <div class="price-val">$650/mo</div>
+            <div class="price-val"><small>Starting at</small>$550/mo</div>
             <ul>
-              <li>10 vertical UGC videos / month</li>
-              <li>Weekly creative testing batches</li>
-              <li>Direct Telegram / Slack comms</li>
-              <li>Priority 48h turnaround</li>
+              <li>10+ vertical ad creatives / month</li>
+              <li>Weekly testing &amp; hook iterations</li>
+              <li>Direct Telegram / WhatsApp / Slack</li>
+              <li>Priority turnaround</li>
             </ul>
           </div>
-          <a class="btn btn-chrome" href="#contact">Start Retainer</a>
+          <a class="btn btn-chrome" href="#contact">Discuss Retainer</a>
         </div>
+      </div>
+      <div class="addons-bar">
+        <div><strong>Optional Add-ons:</strong> Extra 3-sec Hook Variations · Raw Unedited Footage · Custom Scriptwriting · Paid Ad Whitelisting / Usage Rights</div>
+        <a class="btn btn-chrome" href="#contact" style="padding: 8px 14px; font-size: 11px;">Ask for Custom Bundle</a>
       </div>
     </section>
 
+    <!-- BOTTOM CTA WITH ALL 3 REAL CONTACTS -->
     <section id="contact" class="bottom-cta">
       <div class="bottom-photo">
         <img src="img/IMG_6759.jpg" alt="Daria — Direct Contact" />
@@ -573,12 +655,12 @@
         <div class="kicker"><span>✦</span> Ready to test a batch this week?</div>
         <h2>LET'S SHOOT YOUR NEXT <em>WINNING AD</em></h2>
         <p>
-          Send me your app link or brief — I'll reply within a few hours with 2 free hook ideas tailored to your product.
+          Message me your app link or brief — I'll reply within a few hours with 2 free hook ideas and a custom quote tailored to your volume.
         </p>
         <div class="contact-grid">
           <a class="btn btn-red" href="https://t.me/bakaneva_dar" target="_blank">Telegram (@bakaneva_dar)</a>
-          <a class="btn btn-chrome" href="mailto:daria.work.placeholder@gmail.com?subject=UGC%20Video%20Inquiry">Email (Daria Work)</a>
-          <a class="btn btn-chrome" href="https://wa.me/YOUR_WHATSAPP_NUMBER" target="_blank">WhatsApp</a>
+          <a class="btn btn-chrome" href="mailto:dariawork042@gmail.com?subject=UGC%20%2F%20AI%20Ad%20Inquiry">dariawork042@gmail.com</a>
+          <a class="btn btn-chrome" href="https://wa.me/79539573198" target="_blank">WhatsApp (+7 953 957-31-98)</a>
         </div>
         <div class="pay-note">
           <strong>Payment accepted:</strong> USDC / USDT (Solana, ERC-20, TRC-20) · EasyStaff Official Invoice · Bank Transfer.
@@ -587,7 +669,7 @@
     </section>
 
     <footer>
-      <div>✦ DADARIA · PERFORMANCE UGC CREATOR</div>
+      <div>✦ DADARIA · PERFORMANCE UGC &amp; AI ADS</div>
       <div>EN / RU · GLOBAL · 2026</div>
     </footer>
   </div>
